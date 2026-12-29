@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Event Highlight Editor Agent"
+abstract: "Event Highlight Editor Agent is a free, open-source AI agent skill. It cuts a highlight film from hours of event footage or photos without downloading it all."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/event-highlight-editor-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI event highlight video editor"
+  - "event highlight reel"
+  - "cut on the beat"
+  - "vertical and wide edit"
+  - "event footage selection"
+  - "conference recap video"
+  - "photo montage"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

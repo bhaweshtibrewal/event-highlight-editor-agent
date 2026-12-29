@@ -1,0 +1,12 @@
+{
+  "name": "event-highlight-editor-agent",
+  "description": "Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts. Consent comes first and faces are never stored.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/event-highlight-editor-agent",
+  "repository": "https://github.com/bhaweshtibrewal/event-highlight-editor-agent",
+  "license": "Apache-2.0",
+  "keywords": ["video", "agent skill", "xtarvrse"]
+}
