@@ -1,5 +1,5 @@
 {
-  "description": "Event Highlight Editor Agent: AI event highlight video editor, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide. Free under Apache-2.0.",
+  "description": "Event Highlight Editor Agent: AI event highlight video editor, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "video-editing",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
