@@ -125,27 +125,27 @@
 <line x1="720.5" y1="371.4" x2="936.3" y2="439.0" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="941.3" y1="220.2" x2="936.3" y2="439.0" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="941.3" y1="220.2" x2="1185.8" y2="249.2" stroke="#E8B25B" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1151.8" cy="544.9" r="20" fill="url(#halo)"/>
+<circle cx="1151.8" cy="544.9" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1151.8" cy="544.9" r="4.2" fill="#E8B25B"/>
-<circle cx="1151.8" cy="544.9" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="1185.8" cy="249.2" r="20" fill="url(#halo)"/>
+<circle cx="1151.8" cy="544.9" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="1185.8" cy="249.2" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="1185.8" cy="249.2" r="4.2" fill="#E8B25B"/>
-<circle cx="1185.8" cy="249.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="936.3" cy="439.0" r="20" fill="url(#halo)"/>
+<circle cx="1185.8" cy="249.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="936.3" cy="439.0" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="936.3" cy="439.0" r="4.2" fill="#E8B25B"/>
-<circle cx="936.3" cy="439.0" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="705.0" cy="138.2" r="20" fill="url(#halo)"/>
+<circle cx="936.3" cy="439.0" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="705.0" cy="138.2" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="705.0" cy="138.2" r="4.2" fill="#E8B25B"/>
-<circle cx="705.0" cy="138.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="802.9" cy="475.3" r="20" fill="url(#halo)"/>
+<circle cx="705.0" cy="138.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="802.9" cy="475.3" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="802.9" cy="475.3" r="4.2" fill="#E8B25B"/>
-<circle cx="802.9" cy="475.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="720.5" cy="371.4" r="20" fill="url(#halo)"/>
+<circle cx="802.9" cy="475.3" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="720.5" cy="371.4" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="720.5" cy="371.4" r="4.2" fill="#E8B25B"/>
-<circle cx="720.5" cy="371.4" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
-<circle cx="941.3" cy="220.2" r="20" fill="url(#halo)"/>
+<circle cx="720.5" cy="371.4" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
+<circle cx="941.3" cy="220.2" r="20" fill="#E8B25B" fill-opacity=".14"/>
 <circle cx="941.3" cy="220.2" r="4.2" fill="#E8B25B"/>
-<circle cx="941.3" cy="220.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".45"/>
+<circle cx="941.3" cy="220.2" r="9" fill="none" stroke="#E8B25B" stroke-opacity=".5"/>
 <circle cx="1087.7" cy="20.9" r="1.0" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="515.6" cy="189.8" r="0.9" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1267.4" cy="46.6" r="1.0" fill="#7C776E" fill-opacity=".5"/>
@@ -208,9 +208,9 @@
 <circle cx="1075.7" cy="556.5" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <rect width="1280" height="640" fill="url(#fade)"/>
 </g>
-<rect x="72" y="68" width="305" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="72" y="68" width="431" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="89" cy="83" r="4.5" fill="#E8B25B"/>
-<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  MARKETING</text>
+<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  MARKETING</text>
 <text x="69" y="245" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2.3" fill="#F6F3EC">Event Highlight</text>
 <text x="69" y="326" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2.3" fill="#F6F3EC">Editor Agent</text>
 <text x="72" y="383" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">Cuts a highlight film from hours of event footage</text>
