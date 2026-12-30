@@ -2,6 +2,13 @@
 
 All notable changes to Event Highlight Editor Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `scripts/render_plan.py`: turns the plan into a script for ffmpeg that cuts on the beat by exact frames, builds a wide and a tall film, keeps chosen voices over the music, sets the loudness and makes a contact sheet for each. It names a close-up without a yes, a cut past the end of a file and a moment used twice.
+- `references/edit-recipe.md` is rewritten: how to see a long recording on a few pages, the shape of a 60-second film, the plan and the settings with their source.
+- New worked example and `examples/plan-60s.csv`.
+- Consent holds back close-ups, no longer the whole start. `SKILL.md` is shorter and setup is optional.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

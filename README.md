@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/event-highlight-editor-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/event-highlight-editor-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,32 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Event Highlight Editor Agent** is a free, open-source AI agent skill. It cuts a highlight film from hours of event footage or photos without downloading it all. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Makes the film, not only the plan</h3>
+
+`render_plan.py` turns a table of moments into a script for ffmpeg. One run gives a wide film and a tall one, cut on the
+beat, with the voices kept and the music lowered under them, plus a contact sheet for each. Before that it reads your files and
+says what is wrong with the plan. Captured with test pictures in place of real footage:
+
+```text
+$ python3 render_plan.py plan-60s.csv --bpm 100 --music track.m4a --out render
+dropped line 11: close-up in stage.mp4 without a recorded yes
+look at line 14: the same moment of phone-tables.mp4 is already used on line 9
+14 cuts, 100 beats, 60.00 s at 100 bpm. Layouts: wide, tall.
+Wrote render/render.sh. Read it, then run: sh render/render.sh
+```
+
+After the two fixes, the render ends with:
+
+```text
+wide film
+wide.mp4: 1800 frames, 60.00 s, as planned
+tall film
+tall.mp4: 1800 frames, 60.00 s, as planned
+Look at the sheets first: one picture for each cut. The parts folder can go when you are happy.
+```
+
+It needs [ffmpeg](https://ffmpeg.org) on your machine. It is never installed for you.
 
 <h3>No consent, no close-up</h3>
 
@@ -52,13 +78,13 @@ Before any edit it asks the organiser who may be shown close, who must not appea
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-1. Starts with a consent step: who agreed to be named or shown close plus the event's photo notice.
+1. Keeps a consent list: who agreed to be named or shown close plus the event's photo notice.
 2. Reads long remote recordings by range requests and cuts only the seconds needed, so nothing large is downloaded.
 3. Picks moments: one frame per photo burst, speakers talking rather than reading, every pick checked by eye.
 4. Snaps the plan to the music's beat grid (`scripts/beat_plan.py`), checks the length and drops close-ups without consent.
-5. Builds one edit in two layouts, checks the export and hands back a caption message if needed.
+5. Writes the ffmpeg script for a wide and a tall film (`scripts/render_plan.py`), renders them, checks the frame count and hands back a message for the people in it.
 
-The script uses only the Python standard library. It never stores faces. Run the tests with `python3 tests/run_all.py`.
+The scripts use only the Python standard library. The render needs ffmpeg. It never stores faces. Run the tests with `python3 tests/run_all.py`.
 
 </details>
 
@@ -108,7 +134,7 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 ## First run
 
 On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/event-highlight-editor-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+`.crew/event-highlight-editor-agent.md`, or detects what it can from your project and asks at most 3 short questions with suggested
 defaults. It finds your footage, earlier cuts and consent records, then asks how long the highlight should be. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
@@ -117,21 +143,19 @@ variable names.
 1. The skill is one folder: `skills/event-highlight-editor-agent/SKILL.md`.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown plus two standard-library Python scripts (`beat_plan.py`, `render_plan.py`) that run only when you call them. No account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Consent first. Before naming anyone on screen or giving them a close-up, confirm they agreed. Crowd shots follow the event's photo notice.
-- Never create, store or share face templates or embeddings. Face detection is for framing only: where a face is, not who it is.
-- If the user asks to find one named person, that person must have agreed. Match by eye from a reference the person supplied. Delete any reference crop after the edit.
-- Check the licence of every music track. Do not use a track you cannot show a licence for.
-- Tell the event's story. Never imply a ranking, a win or a loss unless the organiser asks.
-- Leave out unflattering frames, children without guardian consent and anyone who asked not to be filmed.
+- Never invent facts, names or quotes.
+- Nobody is named or shown close without a recorded yes. Children only with a guardian's written yes.
+- Never create, store or share face templates. Finding where a face is, is fine. Finding whose face it is, is not.
+- To find one named person, that person agreed first. Match by eye, then delete the reference.
+- No track without a licence you can show.
+- Never write over source files or an earlier render.
+- Leave out unflattering frames and anyone who asked not to be filmed. Do not imply a win, a loss or a ranking.
 
 </details>
 
@@ -277,7 +301,7 @@ Installer commands change between versions. If one fails, check it against your 
 
 ```text
 skills/event-highlight-editor-agent/SKILL.mdthe workflow (Agent Skills format)
-skills/event-highlight-editor-agent/scripts/beat_plan.py
+skills/event-highlight-editor-agent/scripts/beat_plan.py, render_plan.py
 skills/event-highlight-editor-agent/references/consent and likeness, remote footage, edit recipe
 tests/                            offline tests: python3 tests/run_all.py
 AGENTS.md                         the same workflow for other agents
