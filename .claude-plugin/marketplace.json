@@ -1,6 +1,6 @@
 {
   "name": "event-highlight-editor-agent",
-  "description": "Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts. Consent comes first and faces are never stored.",
+  "description": "Use when you have hours of event footage or hundreds of photos and need a short highlight: a one minute film from a full day of stage recording, event photos turned into a film with music, one edit in wide and vertical, the moments where a speaker is talking and not reading or footage on a shared drive too big to download. Reads only the seconds it needs, cuts on a music beat grid, checks the total length against your target and drops any close-up without recorded consent. Faces are never stored. Not for planning a launch video from a product (use launch-video-agent) or for writing the posts that carry the film (use social-content-creator-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "event-highlight-editor-agent",
       "source": "./",
-      "description": "Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts. Consent comes first and faces are never stored."
+      "description": "Use when you have hours of event footage or hundreds of photos and need a short highlight: a one minute film from a full day of stage recording, event photos turned into a film with music, one edit in wide and vertical, the moments where a speaker is talking and not reading or footage on a shared drive too big to download. Reads only the seconds it needs, cuts on a music beat grid, checks the total length against your target and drops any close-up without recorded consent. Faces are never stored. Not for planning a launch video from a product (use launch-video-agent) or for writing the posts that carry the film (use social-content-creator-agent)."
     }
   ]
 }

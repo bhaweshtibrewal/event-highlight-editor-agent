@@ -1,13 +1,13 @@
 ---
 name: event-highlight-editor-agent
 description: >-
-  Cuts a highlight film from hours of event footage or photos without downloading it all. It reads only the seconds it needs, cuts on a music beat grid and ships one edit in wide and vertical layouts. Consent comes first and faces are never stored.
+  Use when you have hours of event footage or hundreds of photos and need a short highlight: a one minute film from a full day of stage recording, event photos turned into a film with music, one edit in wide and vertical, the moments where a speaker is talking and not reading or footage on a shared drive too big to download. Reads only the seconds it needs, cuts on a music beat grid, checks the total length against your target and drops any close-up without recorded consent. Faces are never stored. Not for planning a launch video from a product (use launch-video-agent) or for writing the posts that carry the film (use social-content-creator-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/event-highlight-editor-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Event Highlight Editor Agent
@@ -145,8 +145,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `event-highlight-editor-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/event-highlight-editor-agent and opens a pull request that adds the
-  text to `skills/event-highlight-editor-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/event-highlight-editor-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
