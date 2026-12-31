@@ -19,35 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Event Highlight Editor Agent** is a free, open-source AI agent skill. It cuts a highlight film from hours of event footage or photos without downloading it all. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Event Highlight Editor Agent** is a free, open-source AI agent skill. It turns a table of moments into a script for ffmpeg that cuts a wide and a tall film on the beat and holds back close-ups without a yes. It also cuts a highlight film from hours of event footage or photos without downloading it all. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>Makes the film, not only the plan</h3>
-
-`render_plan.py` turns a table of moments into a script for ffmpeg. One run gives a wide film and a tall one, cut on the
-beat, with the voices kept and the music lowered under them, plus a contact sheet for each. Before that it reads your files and
-says what is wrong with the plan. Captured with test pictures in place of real footage:
-
-```text
-$ python3 render_plan.py plan-60s.csv --bpm 100 --music track.m4a --out render
-dropped line 11: close-up in stage.mp4 without a recorded yes
-look at line 14: the same moment of phone-tables.mp4 is already used on line 9
-14 cuts, 100 beats, 60.00 s at 100 bpm. Layouts: wide, tall.
-Wrote render/render.sh. Read it, then run: sh render/render.sh
-```
-
-After the two fixes, the render ends with:
-
-```text
-wide film
-wide.mp4: 1800 frames, 60.00 s, as planned
-tall film
-tall.mp4: 1800 frames, 60.00 s, as planned
-Look at the sheets first: one picture for each cut. The parts folder can go when you are happy.
-```
-
-It needs [ffmpeg](https://ffmpeg.org) on your machine. It is never installed for you.
 
 <h3>No consent, no close-up</h3>
 
@@ -77,6 +51,32 @@ Before any edit it asks the organiser who may be shown close, who must not appea
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Makes the film, not only the plan
+
+`render_plan.py` turns a table of moments into a script for ffmpeg. One run gives a wide film and a tall one, cut on the
+beat, with the voices kept and the music lowered under them, plus a contact sheet for each. Before that it reads your files and
+says what is wrong with the plan. Captured with test pictures in place of real footage:
+
+```text
+$ python3 render_plan.py plan-60s.csv --bpm 100 --music track.m4a --out render
+dropped line 11: close-up in stage.mp4 without a recorded yes
+look at line 14: the same moment of phone-tables.mp4 is already used on line 9
+14 cuts, 100 beats, 60.00 s at 100 bpm. Layouts: wide, tall.
+Wrote render/render.sh. Read it, then run: sh render/render.sh
+```
+
+After the two fixes, the render ends with:
+
+```text
+wide film
+wide.mp4: 1800 frames, 60.00 s, as planned
+tall film
+tall.mp4: 1800 frames, 60.00 s, as planned
+Look at the sheets first: one picture for each cut. The parts folder can go when you are happy.
+```
+
+It needs [ffmpeg](https://ffmpeg.org) on your machine. It is never installed for you.
 
 1. Keeps a consent list: who agreed to be named or shown close plus the event's photo notice.
 2. Reads long remote recordings by range requests and cuts only the seconds needed, so nothing large is downloaded.
@@ -223,7 +223,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Event Highlight Editor Agent?
 
-Event Highlight Editor Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It cuts a highlight film from hours of event footage or photos without downloading it all.
+Event Highlight Editor Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It turns a table of moments into a script for ffmpeg that cuts a wide and a tall film on the beat and holds back close-ups without a yes. It also cuts a highlight film from hours of event footage or photos without downloading it all.
 
 ### Is Event Highlight Editor Agent a Claude skill?
 
