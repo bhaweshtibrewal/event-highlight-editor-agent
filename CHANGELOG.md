@@ -2,6 +2,13 @@
 
 All notable changes to Event Highlight Editor Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+**If you made a `render.sh` with v0.5.0, make it again before you use it on music from somebody else.**
+
+- Fixed: `render.sh` read the loudness out of everything ffmpeg prints and that includes the title and comment of the music file. A made-up title could add its own steps to the ffmpeg command, for example one that empties a file of yours. It now reads only ffmpeg's own last block and takes nothing but plain numbers.
+- Fixed: silent music stopped with a hard ffmpeg error. It now says that the loudness could not be measured.
+
 ## v0.5.0
 
 - New `scripts/render_plan.py`: turns the plan into a script for ffmpeg that cuts on the beat by exact frames, builds a wide and a tall film, keeps chosen voices over the music, sets the loudness and makes a contact sheet for each. It names a close-up without a yes, a cut past the end of a file and a moment used twice.

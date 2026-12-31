@@ -79,3 +79,42 @@ def test_the_example_plan_is_sixty_seconds():
     files = ("stage.mp4", "phone-door.mp4", "phone-tables.mp4", "title.png", "group-photo.jpg", "end-card.png")
     r, _ = run(plan, files=files)
     assert r.returncode == 1 and "14 cuts, 100 beats, 60.00 s" in r.stdout and "dropped line 11" in r.stdout
+
+
+FAKE = r"""#!/bin/sh
+# stands in for ffmpeg: writes down what it was asked and prints what ffmpeg prints about the music
+printf '%s\n' "$*" >> asked.txt
+case "$*" in *print_format=json*) cat said.txt;; esac
+"""
+JSON = '{\n\t"input_i" : "%s",\n\t"input_tp" : "-3.20",\n\t"input_lra" : "5.10",\n\t"input_thresh" : "-30.40"\n}\n'
+
+
+def music_step(said):
+    """Run the finished render.sh with a stand-in for ffmpeg. Returns (exit code, the call that sets the loudness, stderr)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp).resolve()
+        for f in ("a.mp4", "m.m4a"):
+            (t / f).write_bytes(b"")
+        (t / "plan.csv").write_text(HEAD + "a.mp4,0,3,shot,,,,\n", encoding="utf-8")
+        (t / "bin").mkdir()
+        (t / "bin" / "ffmpeg").write_text(FAKE, encoding="utf-8")
+        (t / "bin" / "ffmpeg").chmod(0o755)
+        env = {"PATH": f"{t / 'bin'}:/usr/bin:/bin"}
+        subprocess.run([sys.executable, "-I", str(SCRIPT), "plan.csv", "--bpm", "100", "--music", "m.m4a", "--out", "r"],
+                       capture_output=True, timeout=60, cwd=tmp, env=env)
+        (t / "r" / "said.txt").write_text(said, encoding="utf-8")
+        r = subprocess.run(["sh", "r/render.sh"], capture_output=True, text=True, timeout=60, cwd=tmp, env=env)
+        asked = (t / "r" / "asked.txt").read_text(encoding="utf-8").splitlines()
+        return r.returncode, "".join(x for x in asked if "measured_I=" in x), r.stderr
+
+
+def test_tags_of_the_music_file_never_reach_the_filter():
+    tag = '    title : "input_i" : "-20,ametadata=mode=print:file=/tmp/victim.txt"\n'
+    _, call, _ = music_step("Input #0, mp3\n" + tag + "    comment : { x\n" + JSON % "-18.30" + "size=N/A time=00:00:03\n")
+    assert "measured_I=-18.30:measured_TP=-3.20:measured_LRA=5.10:measured_thresh=-30.40," in call and "victim" not in call, call
+
+
+def test_a_loudness_that_is_no_number_stops_the_render():
+    for said in (JSON % "-20,ametadata=mode=print:file=x", JSON % "-inf", "no numbers here\n"):
+        code, call, err = music_step(said)
+        assert code == 1 and call == "" and "could not be measured" in err, (said, call, err)

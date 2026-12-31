@@ -183,9 +183,16 @@ def script(rows, layouts, music, music_in, fps):
     cut = f"-ss {music_in:g} -t {length:.6f} -i {q(str(music))}"
     out += ["", "echo music: measure, then one fixed gain",
             f"M=$(ffmpeg -hide_banner -nostdin {cut} -af {LOUD}:print_format=json -f null - 2>&1)",
-            "get() { printf '%s\\n' \"$M\" | sed -n \"s/.*\\\"$1\\\" : \\\"\\(.*\\)\\\".*/\\1/p\"; }",
-            f"{base} {cut} -vn -af \"{LOUD}:linear=true:measured_I=$(get input_i):measured_TP=$(get input_tp):"
-            f"measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh),aresample=48000,apad,"
+            "# ffmpeg also prints the tags of the music file, so only plain numbers after the last { count.",
+            "M=$(printf '%s\\n' \"$M\" | awk '/[{]/{s=\"\"} {s=s $0 \"\\n\"} END{printf \"%s\", s}')",
+            "get() {",
+            "  V=$(printf '%s\\n' \"$M\" | sed -n \"s/.*\\\"$1\\\" : \\\"\\(.*\\)\\\".*/\\1/p\")",
+            "  case $V in ''|*[!0-9.-]*) echo \"the loudness of the music could not be measured. Is it silent?\" >&2; exit 1;; esac",
+            "  printf '%s' \"$V\"",
+            "}",
+            "I=$(get input_i); TP=$(get input_tp); LRA=$(get input_lra); THRESH=$(get input_thresh)",
+            f"{base} {cut} -vn -af \"{LOUD}:linear=true:measured_I=$I:measured_TP=$TP:"
+            f"measured_LRA=$LRA:measured_thresh=$THRESH,aresample=48000,apad,"
             f"afade=t=out:st={fade:.3f}:d=1.5\" -t {length:.6f} -ac 2 -c:a pcm_s16le parts/music.wav"]
     if talk:
         out += [f"{base} -f concat -i join-sound.txt -c copy parts/talk.wav",
