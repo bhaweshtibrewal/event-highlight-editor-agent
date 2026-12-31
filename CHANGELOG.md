@@ -2,6 +2,12 @@
 
 All notable changes to Event Highlight Editor Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Event Highlight Editor: turn hours of event footage into one short film". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 **If you made a `render.sh` with v0.5.0, make it again before you use it on music from somebody else.**
