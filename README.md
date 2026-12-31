@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Event Highlight Editor Agent: Cuts a highlight film from hours of event footage or photos without downloading it all. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Event Highlight Editor Agent: Turn a plan into a film cut on the beat, with no close-up nobody agreed to. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Event Highlight Editor Agent: AI event highlight video editor
 
-<h3>A highlight film that lands on the beat and never shows a close-up nobody agreed to.</h3>
+<h3>Turn a plan into a film cut on the beat, with no close-up nobody agreed to.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of beat_plan.py: a close-up without consent is dropped and the cut is reported 12.6 seconds long, then it fits." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a close-up without a yes and a moment used twice are found, then a wide and a tall film of 60 seconds." width="100%"></picture></p>
 
 </div>
 
@@ -97,7 +97,6 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/event-highlight-editor-agent
 cd event-highlight-editor-agent/examples
-python3 ../skills/event-highlight-editor-agent/scripts/beat_plan.py plan.csv --bpm 100 --min 20 --max 30
 python3 ../skills/event-highlight-editor-agent/scripts/beat_plan.py plan.csv --bpm 100 --min 40 --max 50
 python3 ../skills/event-highlight-editor-agent/scripts/beat_plan.py plan-signed.csv --bpm 100 --min 40 --max 50
 ```
