@@ -7,7 +7,7 @@
 
 # Event Highlight Editor: turn hours of event footage into one short film
 
-AI event highlight video editor: an AI agent skill for Claude, ChatGPT and Gemini. Works in Claude Code, Codex, Cursor and GitHub Copilot too.
+AI event highlight video editor: an AI agent skill for any AI assistant or agent.
 
 <h3>Turn a plan into a film cut on the beat, with no close-up nobody agreed to.</h3>
 
@@ -19,7 +19,7 @@ AI event highlight video editor: an AI agent skill for Claude, ChatGPT and Gemin
 
 </div>
 
-**Event Highlight Editor Agent** is a free, open-source AI agent skill. It turns a table of moments into a script for ffmpeg that cuts a wide and a tall film on the beat and holds back close-ups without a yes. It also cuts a highlight film from hours of event footage or photos without downloading it all. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Event Highlight Editor Agent** is a free, open-source AI agent skill. It turns a table of moments into a script for ffmpeg that cuts a wide and a tall film on the beat and holds back close-ups without a yes. It also cuts a highlight film from hours of event footage or photos without downloading it all. It works in any AI assistant or agent that loads the open Agent Skills format, local agents included (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
 
@@ -109,23 +109,21 @@ python3 ../skills/event-highlight-editor-agent/scripts/beat_plan.py plan-signed.
 npx skills add bhaweshtibrewal/event-highlight-editor-agent
 ```
 
-It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot
-and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).
+It works in any AI assistant or agent that loads the open Agent Skills format. The routes are under [Use it with](#use-it-with). Every install route is under [Install](#install).
 
 ## Use it over MCP
 
-Load this agent, or the whole AI crew, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
-Gemini CLI and more) with the free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew).
+Load this agent, or the whole AI crew, into any AI assistant or agent that speaks MCP with the free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew).
 It runs on your own machine and checks every file against the hub catalogue.
 
 ```bash
 # this agent only
-claude mcp add event-highlight-editor -- npx -y bhaweshtibrewal-crew --only event-highlight-editor-agent
+npx -y bhaweshtibrewal-crew --only event-highlight-editor-agent
 # the whole crew
-claude mcp add crew -- npx -y bhaweshtibrewal-crew
+npx -y bhaweshtibrewal-crew
 ```
 
-Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
+Add the line as an MCP server in your assistant's settings. Setup lines for each kind of client are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
 <details>
 <summary><b>First run, how it works and the rules it follows</b></summary>
@@ -182,36 +180,30 @@ Plan the cuts for a 120 BPM licensed track so the film lands between 60 and 70 s
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Use it with
 
-Event Highlight Editor Agent is one folder in the open Agent Skills format (`skills/event-highlight-editor-agent/SKILL.md`), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.
+Event Highlight Editor Agent is one folder in the open Agent Skills format (`skills/event-highlight-editor-agent/SKILL.md`), so any AI assistant or agent that loads that format can use it as a skill. This repo's CI checks the format with the Agent Skills validator.
 
-| Where | How to add it | Docs |
-|---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install event-highlight-editor-agent@bhaweshtibrewal` or copy `skills/event-highlight-editor-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
-| Claude apps (web, desktop, mobile) | Zip `skills/event-highlight-editor-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
-| ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
-| ChatGPT (other plans) | Add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file | n/a |
-| Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
-| Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` in the repo or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
-| Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` in the workspace or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
-| Cursor (now Grok Build) | Copy the folder into `.agents/skills/` or `~/.cursor/skills/` | [Skills](https://docs.grok.com/build/agents-window/skills) |
-| GitHub Copilot (VS Code, CLI, cloud agent, JetBrains) | Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/` | [About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Windsurf (now Devin Desktop) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Skills](https://docs.devin.ai/desktop/cascade/skills) |
-| OpenCode, goose and other local agents | Copy the folder into `.agents/skills/` or `~/.agents/skills/`; on a local model run `ollama launch opencode` | [OpenCode skills](https://opencode.ai/docs/skills/), [goose skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills), [Ollama](https://docs.ollama.com/integrations) |
-| Any other agent | Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions | [AGENTS.md](https://agents.md) |
+| Where you work | How to add it |
+| --- | --- |
+| A coding agent that loads skills | Copy `skills/event-highlight-editor-agent/` into `.agents/skills/` in the project or `~/.agents/skills/` for every project, or into the skills folder your agent's docs name |
+| An assistant with a plugin marketplace | `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install event-highlight-editor-agent@bhaweshtibrewal` |
+| A chat assistant that takes skill uploads | Upload the folder, a `.zip` of it (ready on the [latest release](https://github.com/bhaweshtibrewal/event-highlight-editor-agent/releases/latest)) or `SKILL.md` as a skill, with code execution on where it asks |
+| A chat assistant without skills | Add `SKILL.md` to a project and ask it to follow the file |
+| Any assistant that speaks MCP | Add `npx -y bhaweshtibrewal-crew --only event-highlight-editor-agent` as an MCP server |
+| A local agent on a local model | Copy the folder into the agent's skills folder, the same way as a coding agent |
+| Any other agent | Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions |
 
-One copy into the shared `.agents/skills/` folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose:
+One copy into the shared `.agents/skills/` folder serves every agent that reads it:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/event-highlight-editor-agent
 mkdir -p ~/.agents/skills && cp -R event-highlight-editor-agent/skills/event-highlight-editor-agent ~/.agents/skills/
 ```
 
-Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
+Helper scripts run only where the agent can run code. Some hosted assistants give them no internet access.
 
 </details>
 
@@ -224,25 +216,17 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 Event Highlight Editor Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It turns a table of moments into a script for ffmpeg that cuts a wide and a tall film on the beat and holds back close-ups without a yes. It also cuts a highlight film from hours of event footage or photos without downloading it all.
 
-### Is Event Highlight Editor Agent a Claude skill?
+### Does Event Highlight Editor Agent work with my AI assistant?
 
-Yes. Event Highlight Editor Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
-
-### Does Event Highlight Editor Agent work with ChatGPT and Gemini?
-
-Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On other ChatGPT plans, add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file. Every route is under [Use it with](#use-it-with).
-
-### Does Event Highlight Editor Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?
-
-Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/event-highlight-editor-agent/` into `.agents/skills/` in your project, or into `~/.agents/skills/` for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow `AGENTS.md`.
+Yes. Event Highlight Editor Agent is a skill in the open Agent Skills format, so any AI assistant or agent that loads `SKILL.md` folders can use it: coding agents, chat assistants that take skill uploads and local agents. One that does not load skills can follow `AGENTS.md`. Every route is under [Use it with](#use-it-with).
 
 ### Can Event Highlight Editor Agent run with a local model?
 
-Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into `~/.agents/skills/`, then start the agent on a local model, for example with `ollama launch opencode`.
+Yes, through any local agent that loads skills. Copy the folder into `~/.agents/skills/` (or the folder that agent's docs name), then start the agent on a local model.
 
 ### How is Event Highlight Editor Agent installed?
 
-Run `npx skills add bhaweshtibrewal/event-highlight-editor-agent`. The other routes are under [Install](#install): the Claude Code plugin marketplace, a manual copy or `AGENTS.md`.
+Run `npx skills add bhaweshtibrewal/event-highlight-editor-agent`. The other routes are under [Install](#install): a plugin marketplace, a manual copy or `AGENTS.md`.
 
 ### Is Event Highlight Editor Agent free?
 
@@ -279,15 +263,15 @@ npx skills add bhaweshtibrewal/event-highlight-editor-agent
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/event-highlight-editor-agent
-cp -R event-highlight-editor-agent/skills/event-highlight-editor-agent ~/.claude/skills/
+cp -R event-highlight-editor-agent/skills/event-highlight-editor-agent ~/.agents/skills/
 ```
 
-For one project only, copy into `<project>/.claude/skills/` instead.
+For one project only, copy into `<project>/.agents/skills/` instead. An agent that reads skills from another folder names it in its docs.
 
-### 5. Codex, Gemini CLI, Cursor, Copilot and other agents
+### 5. Any other AI assistant or agent
 
-Copy `skills/event-highlight-editor-agent/` into `.agents/skills/` (one project) or `~/.agents/skills/` (all projects). The route for each
-tool is under [Use it with](#use-it-with). An agent that does not load skills can follow `AGENTS.md`.
+Copy `skills/event-highlight-editor-agent/` into `.agents/skills/` (one project) or `~/.agents/skills/` (all projects). The routes are
+under [Use it with](#use-it-with). An agent that does not load skills can follow `AGENTS.md`.
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
