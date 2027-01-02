@@ -32,3 +32,52 @@ def test_total_check():
     assert B.check_total(90, 85, 95) == "ok"
     assert B.check_total(80, 85, 95).startswith("short")
     assert B.check_total(99, 85, 95).startswith("long")
+
+
+def test_close_up_with_no_names_is_dropped_too():
+    out, dropped, _ = B.snap([{"clip": "c", "seconds": "3", "kind": "close", "people": "", "consent": ""}], 100)
+    assert out == [] and dropped[0][0] == "c"
+
+
+def _cli(tmp, plan, *args):
+    import contextlib
+    import io
+    import os
+    p = pathlib.Path(tmp, "plan.csv")
+    p.write_text(plan, encoding="utf-8")
+    old, buf = os.getcwd(), io.StringIO()
+    os.chdir(tmp)
+    try:
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            try:
+                rc = B.main(["plan.csv", *args])
+            except SystemExit as e:
+                rc = e.code
+    finally:
+        os.chdir(old)
+    return rc, buf.getvalue()
+
+
+def test_the_render_plan_schema_keeps_file_and_in():
+    import csv
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, _ = _cli(tmp, "file,in,seconds,kind,people,consent,focus,sound\nstage.mp4,4:10,5,shot,,,0.5,\n",
+                     "--bpm", "100", "--min", "1", "--max", "100", "--out", "snapped.csv")
+        rows = list(csv.DictReader(open(pathlib.Path(tmp, "snapped.csv"), encoding="utf-8")))
+    assert rc == 0 and rows[0]["file"] == "stage.mp4" and rows[0]["in"] == "4:10" and rows[0]["seconds"] == "4.8"
+
+
+def test_bpm_out_of_range_stops_cleanly():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, text = _cli(tmp, "clip,seconds,kind\na,3,shot\n", "--bpm", "0", "--min", "1", "--max", "9")
+    assert rc == 2 and "30 to 300" in text
+
+
+def test_out_never_writes_over_a_file():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, text = _cli(tmp, "clip,seconds,kind\na,3,shot\n", "--bpm", "100", "--min", "1", "--max", "9", "--out", "plan.csv")
+        kept = pathlib.Path(tmp, "plan.csv").read_text(encoding="utf-8")
+    assert rc == 2 and "exists" in text and kept.startswith("clip,seconds")

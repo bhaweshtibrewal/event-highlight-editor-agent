@@ -2,6 +2,17 @@
 
 All notable changes to Event Highlight Editor Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `beat_plan.py` kept a close-up when nobody was named in `people`. It now drops every close-up without a yes, like `render_plan.py`.
+- Fixed: `beat_plan.py` read only the old `clip,seconds` table, so the same `plan.csv` as `render_plan.py` lost every file name and in
+  time. It now reads both tables, and `--out` keeps `file` and `in`.
+- Fixed: `beat_plan.py --bpm 0` stopped with a crash. It now asks for 30 to 300. `--out` never writes over an existing file.
+- Fixed: `render_plan.py` had no way to cap the title card. New `--title-max`, plus `--min` and `--max` that name a film outside the length.
+- Without ffprobe, `render_plan.py` now says that a tall phone clip would be cropped as if it were wide.
+
 ## v0.5.2
 
 - The page has a new title: "Event Highlight Editor: turn hours of event footage into one short film". What it runs in stands in the first line under it.

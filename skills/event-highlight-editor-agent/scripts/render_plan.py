@@ -2,7 +2,7 @@
 """Turn a highlight plan into a render script: ffmpeg cuts every clip on the beat and makes a wide and a tall film.
 
 Usage: render_plan.py plan.csv --bpm 100 --music track.m4a --out render [--layouts wide,tall] [--fps 30]
-                      [--music-in 0] [--root FOLDER]
+                      [--music-in 0] [--root FOLDER] [--title-max 5] [--min 55 --max 65]
 
 plan.csv columns
   file     video or picture, from --root (default: the folder of the plan). A title card is a picture you made
@@ -226,6 +226,9 @@ def main(argv=None):
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--music-in", default="0")
     ap.add_argument("--root")
+    ap.add_argument("--title-max", type=float, default=5.0, help="longest title card in seconds (default 5)")
+    ap.add_argument("--min", type=float, help="shortest film you want in seconds: a shorter one is named")
+    ap.add_argument("--max", type=float, help="longest film you want in seconds: a longer one is named")
     a = ap.parse_args(argv)
     try:
         if not 30 <= a.bpm <= 300 or not 10 <= a.fps <= 120:
@@ -238,7 +241,9 @@ def main(argv=None):
             raise BadPlan(f"{a.out} exists already. Give a new folder name")
         if not music.is_file():
             raise BadPlan(f"music not found: {a.music}")
-        rows, dropped = on_the_beat(read_plan(a.plan), a.bpm, a.fps)
+        if a.title_max <= 0:
+            raise BadPlan("--title-max must be more than 0")
+        rows, dropped = on_the_beat(read_plan(a.plan), a.bpm, a.fps, a.title_max)
         if not rows:
             raise BadPlan("nothing is left after the consent check")
         root = pathlib.Path(a.root) if a.root else pathlib.Path(a.plan).parent
@@ -251,6 +256,10 @@ def main(argv=None):
         info = probe(music) if has_probe else None
         if info and info[0] is not None and music_in + length > info[0] + 0.02:
             notes.append(f"the music ends after {info[0] - music_in:.1f} s, the film is {length:.1f} s: the end is silent")
+        if a.min is not None and length < a.min - 0.005:
+            notes.append(f"the film is {length:.2f} s, short by {a.min - length:.2f} s of --min {a.min:g}")
+        if a.max is not None and length > a.max + 0.005:
+            notes.append(f"the film is {length:.2f} s, long by {length - a.max:.2f} s over --max {a.max:g}")
         for r in dropped:
             print(f"dropped line {r['line']}: close-up in {r['file']} without a recorded yes")
         for n in notes:
@@ -273,7 +282,8 @@ def main(argv=None):
         print(f"render_plan: {e}", file=sys.stderr)
         return 2
     print(f"{len(rows)} cuts, {sum(r['beats'] for r in rows)} beats, {length:.2f} s at {a.bpm:g} bpm. Layouts: {', '.join(layouts)}."
-          + ("" if has_probe else " ffprobe is not installed, so file lengths and shapes were not checked."))
+          + ("" if has_probe else " ffprobe is not installed, so file lengths and shapes were not checked:"
+                                  " a tall phone clip would be cropped as if it were wide. ffprobe comes with ffmpeg."))
     print(f"Wrote {out / 'render.sh'}. Read it, then run: sh {shlex.quote(str(out / 'render.sh'))}")
     return 1 if dropped or notes else 0
 

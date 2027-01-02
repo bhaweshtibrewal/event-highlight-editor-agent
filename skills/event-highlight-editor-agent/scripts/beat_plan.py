@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Snap a highlight plan to a music beat grid and enforce consent for close-ups.
 
-plan.csv columns: clip, seconds, kind (title|shot|close|crowd|end), people (semicolon list), consent (yes|no|n/a)
+plan.csv columns: file (or clip), in (optional), seconds, kind (title|shot|close|crowd|end), people (a;b), consent (yes|no)
+The same plan.csv that render_plan.py reads works here. Any close-up without consent yes is dropped.
 
-Usage: beat_plan.py plan.csv --bpm 100 --min 85 --max 95 [--title-max 5] [--out snapped.csv]
+Usage: beat_plan.py plan.csv --bpm 100 --min 55 --max 65 [--title-max 5] [--out snapped.csv]
+--out must be a new file: an existing one is never written over.
 """
 import argparse
 import csv
+import os
 import sys
 
 
@@ -19,15 +22,18 @@ def snap(rows, bpm, title_max=5.0):
     out, dropped = [], []
     for r in rows:
         kind = (r.get("kind") or "shot").strip().lower()
-        people = [p for p in (r.get("people") or "").split(";") if p.strip()]
-        consent = (r.get("consent") or "n/a").strip().lower()
-        if kind == "close" and people and consent != "yes":
-            dropped.append((r.get("clip", ""), "close-up without consent"))
+        consent = (r.get("consent") or "").strip().lower()
+        name = (r.get("file") or r.get("clip") or "").strip()
+        if kind == "close" and consent != "yes":
+            dropped.append((name, "close-up without consent"))
             continue
         n = beats_for(float(r.get("seconds") or 0), bpm)
         if kind == "title":
             n = min(n, max(1, int(title_max / beat)))
-        out.append({"clip": r.get("clip", ""), "kind": kind, "beats": n, "seconds": round(n * beat, 3)})
+        row = {"clip": name, "kind": kind, "beats": n, "seconds": round(n * beat, 3)}
+        if "file" in r:
+            row = {"file": name, "in": (r.get("in") or "").strip(), **{k: v for k, v in row.items() if k != "clip"}}
+        out.append(row)
     t = 0.0
     for o in out:
         o["start"] = round(t, 3)
@@ -102,14 +108,20 @@ def main(argv=None):
     ap.add_argument("--title-max", type=float, default=5.0)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    with open(a.plan, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+    if not 30 <= a.bpm <= 300:
+        print("beat_plan: --bpm must be 30 to 300", file=sys.stderr)
+        return 2
+    if a.out and os.path.exists(a.out):
+        print(f"beat_plan: {a.out} exists already. Give a new file name", file=sys.stderr)
+        return 2
+    with open(a.plan, newline="", encoding="utf-8-sig") as f:
+        rows = [{(k or "").strip().lower(): v for k, v in r.items()} for r in csv.DictReader(f)]
     out, dropped, total = snap(rows, a.bpm, a.title_max)
     for clip, why in dropped:
         print(f"dropped {clip}: {why}")
     if a.out:
-        with open(a.out, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=["clip", "kind", "start", "beats", "seconds"])
+        with open(a.out, "x", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=(["file", "in"] if out and "file" in out[0] else ["clip"]) + ["kind", "start", "beats", "seconds"])
             w.writeheader()
             w.writerows(out)
     state = check_total(total, a.min, a.max)

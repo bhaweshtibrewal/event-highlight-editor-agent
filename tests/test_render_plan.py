@@ -118,3 +118,13 @@ def test_a_loudness_that_is_no_number_stops_the_render():
     for said in (JSON % "-20,ametadata=mode=print:file=x", JSON % "-inf", "no numbers here\n"):
         code, call, err = music_step(said)
         assert code == 1 and call == "" and "could not be measured" in err, (said, call, err)
+
+
+def test_title_max_and_length_range_are_used():
+    plan = HEAD + "t.png,,9,title,,,,\na.mp4,0,6,shot,,,,\n"
+    r, made = run(plan, "--title-max", "3")
+    assert r.returncode == 0 and "-frames:v 90 " in made, r.stdout
+    r, _ = run(plan, "--min", "55", "--max", "65")
+    assert r.returncode == 1 and "short by" in r.stdout, r.stdout
+    r, _ = run(plan, "--min", "1", "--max", "65")
+    assert r.returncode == 0, r.stdout
